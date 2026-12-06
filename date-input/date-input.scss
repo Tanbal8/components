@@ -4,7 +4,7 @@
     border-radius: 0.2rem;
     overflow: hidden;
     border: 1px solid #aaa;
-
+    
     & > input {
         direction: rtl;
         text-align: center;
@@ -12,6 +12,8 @@
         caret-color: transparent;
         border-radius: 0;
         border: none;
+        padding: 0.2rem;
+        height: 30px;
     }
     
     &:focus-within {

@@ -5,6 +5,7 @@ import './date-input.scss';
 
 const DateInput = ({
     initialDate = PersianDate.today(),
+    readOnly = false,
     nextDaysLimit = false,
     nextDaysLimitCallback = () => {},
     format = date => date.toString(),
@@ -67,27 +68,29 @@ const DateInput = ({
                 }}
                 { ...props }
             />
-            <div className='date-input-buttons'>
-                <button
-                    type="button"
-                    onClick={goToNextDay}
-                    style={{
-                        backgroundColor: buttonBackgroundColor,
-                    }}
-                >
-                    <FaCaretUp size={buttonSize} />
-                </button>
-                <button
-                    type="button"
-                    onClick={goToPreviousDay}
-                    style={{
-                        backgroundColor: buttonBackgroundColor,
-
-                    }}
-                >
-                    <FaCaretDown size={buttonSize} />
-                </button>
-            </div>
+            { !readOnly &&
+                <div className='date-input-buttons'>
+                    <button
+                        type="button"
+                        onClick={goToNextDay}
+                        style={{
+                            backgroundColor: buttonBackgroundColor,
+                        }}
+                        >
+                        <FaCaretUp size={buttonSize} />
+                    </button>
+                    <button
+                        type="button"
+                        onClick={goToPreviousDay}
+                        style={{
+                            backgroundColor: buttonBackgroundColor,
+                            
+                        }}
+                        >
+                        <FaCaretDown size={buttonSize} />
+                    </button>
+                </div>
+            }
         </div>
     );
 }

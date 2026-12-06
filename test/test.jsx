@@ -80,6 +80,11 @@ const App = () => {
 
             <DateInput
                 initialDate={today}
+                readOnly
+            />
+
+            <DateInput
+                initialDate={today}
                 format={date => date.toPersianString()}
                 onChange={date => alert(date)}
             />
