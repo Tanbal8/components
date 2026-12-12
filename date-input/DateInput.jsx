@@ -19,6 +19,7 @@ const DateInput = ({
     const [isFirstRender, setIsFirstRender] = useState(true);
 
     const goToNextDay = () => {
+        if (readOnly) return;
         if (nextDaysLimit && currentDate.isToday()) {
             nextDaysLimitCallback();
             return;
@@ -28,6 +29,7 @@ const DateInput = ({
     }
 
     const goToPreviousDay = () => {
+        if (readOnly) return;
         const newDate = currentDate.previousDay();
         setCurrentDate(newDate);
     }
