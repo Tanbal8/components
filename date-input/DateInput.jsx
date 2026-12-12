@@ -4,7 +4,7 @@ import PersianDate from 'tanbal-persian-date';
 import './date-input.scss';
 
 const DateInput = ({
-    initialDate = PersianDate.today(),
+    value = PersianDate.today(),
     readOnly = false,
     nextDaysLimit = false,
     nextDaysLimitCallback = () => {},
@@ -20,23 +20,18 @@ const DateInput = ({
     style,
     ...props
 }) => {
-    const [currentDate, setCurrentDate] = useState(initialDate);
-    const [isFirstRender, setIsFirstRender] = useState(true);
-
     const goToNextDay = () => {
         if (readOnly) return;
-        if (nextDaysLimit && currentDate.isToday()) {
+        if (nextDaysLimit && value.isToday()) {
             nextDaysLimitCallback();
             return;
         }
-        const newDate = currentDate.nextDay();
-        setCurrentDate(newDate);
+        onChange(value.nextDay());
     }
 
     const goToPreviousDay = () => {
         if (readOnly) return;
-        const newDate = currentDate.previousDay();
-        setCurrentDate(newDate);
+        onChange(value.previousDay());
     }
 
     const onkeyDown = (e) => {
@@ -53,14 +48,6 @@ const DateInput = ({
                 break;
         }
     }
-
-    useEffect(() => {
-        if (isFirstRender) {
-            setIsFirstRender(false);
-            return;
-        }
-        onChange(currentDate);
-    }, [currentDate]);
 
     return (
         <div

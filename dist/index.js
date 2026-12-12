@@ -451,71 +451,63 @@ var v = (e) => e[0].toUpperCase() + e.slice(1), y = (e, t = 7) => (e % t + t) % 
 	"دی",
 	"بهمن",
 	"اسفند"
-], S = ({ initialDate: e = _.today(), readOnly: s = !1, nextDaysLimit: c = !1, nextDaysLimitCallback: l = () => {}, format: u = (e) => e.toString(), onChange: d = () => {}, backgroundColor: f = "#Fff", buttonBackgroundColor: p = "#ddd", buttonSize: m = 15, buttonWidth: h = "25px", border: g = "1px solid #aaa", width: v = "fit-content", height: y = "30px", style: b, ...x }) => {
-	let [S, C] = n(e), [w, T] = n(!0), E = () => {
-		if (s) return;
-		if (c && S.isToday()) {
-			l();
-			return;
+], S = ({ value: e = _.today(), readOnly: t = !1, nextDaysLimit: n = !1, nextDaysLimitCallback: s = () => {}, format: c = (e) => e.toString(), onChange: l = () => {}, backgroundColor: u = "#Fff", buttonBackgroundColor: d = "#ddd", buttonSize: f = 15, buttonWidth: p = "25px", border: m = "1px solid #aaa", width: h = "fit-content", height: g = "30px", style: v, ...y }) => {
+	let b = () => {
+		if (!t) {
+			if (n && e.isToday()) {
+				s();
+				return;
+			}
+			l(e.nextDay());
 		}
-		let e = S.nextDay();
-		C(e);
-	}, D = () => {
-		if (s) return;
-		let e = S.previousDay();
-		C(e);
+	}, x = () => {
+		t || l(e.previousDay());
 	};
-	return t(() => {
-		if (w) {
-			T(!1);
-			return;
-		}
-		d(S);
-	}, [S]), /* @__PURE__ */ i("div", {
+	return /* @__PURE__ */ i("div", {
 		className: "date-input",
 		style: {
-			border: g,
-			width: v,
-			height: y
+			border: m,
+			width: h,
+			height: g
 		},
 		children: [/* @__PURE__ */ r("input", {
 			type: "text",
 			name: "date-input",
-			value: u(S),
+			value: c(currentDate),
 			readOnly: !0,
 			onKeyDown: (e) => {
 				switch (e.preventDefault(), e.key) {
 					case "ArrowUp":
-						E();
+						b();
 						break;
-					case "ArrowDown": D();
+					case "ArrowDown": x();
 				}
 			},
 			style: {
-				backgroundColor: f,
-				...b
+				backgroundColor: u,
+				...v
 			},
-			...x
-		}), !s && /* @__PURE__ */ i("div", {
+			...y
+		}), !t && /* @__PURE__ */ i("div", {
 			className: "date-input-buttons",
-			style: { width: h },
+			style: { width: p },
 			children: [/* @__PURE__ */ r("button", {
 				type: "button",
-				onClick: E,
-				disabled: c && S.isToday(),
+				onClick: b,
+				disabled: n && currentDate.isToday(),
 				style: {
-					backgroundColor: p,
-					width: h
+					backgroundColor: d,
+					width: p
 				},
-				children: /* @__PURE__ */ r(o, { size: m })
+				children: /* @__PURE__ */ r(o, { size: f })
 			}), /* @__PURE__ */ r("button", {
 				type: "button",
-				onClick: D,
+				onClick: x,
 				style: {
-					backgroundColor: p,
-					width: h
+					backgroundColor: d,
+					width: p
 				},
-				children: /* @__PURE__ */ r(a, { size: m })
+				children: /* @__PURE__ */ r(a, { size: f })
 			})]
 		})]
 	});
