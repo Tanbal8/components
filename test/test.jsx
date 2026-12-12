@@ -105,6 +105,10 @@ const App = () => {
             />
 
             <DateInput
+                height='20px'
+            />
+
+            <DateInput
                 width='100px'
                 height='100px'
             />
