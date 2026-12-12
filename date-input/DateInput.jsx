@@ -13,6 +13,11 @@ const DateInput = ({
     backgroundColor = '#Fff',
     buttonBackgroundColor = '#ddd',
     buttonSize = 15,
+    buttonWidth = '25px',
+    border = '1px solid #aaa',
+    width = 'fit-content',
+    height = '30px',
+    style,
     ...props
 }) => {
     const [currentDate, setCurrentDate] = useState(initialDate);
@@ -58,7 +63,14 @@ const DateInput = ({
     }, [currentDate]);
 
     return (
-        <div className="date-input">
+        <div
+            className="date-input"
+            style={{
+                border: border,
+                width: width,
+                height: height,
+            }}
+        >
             <input
                 type="text"
                 name='date-input'
@@ -67,18 +79,24 @@ const DateInput = ({
                 onKeyDown={onkeyDown}
                 style={{
                     backgroundColor: backgroundColor,
+                    ...style,
                 }}
                 { ...props }
             />
             { !readOnly &&
-                <div className='date-input-buttons'>
+            <div
+                className='date-input-buttons'
+                style={{ width: buttonWidth }}
+            >
                     <button
                         type="button"
                         onClick={goToNextDay}
+                        disabled={nextDaysLimit && currentDate.isToday()}
                         style={{
                             backgroundColor: buttonBackgroundColor,
+                            width: buttonWidth,
                         }}
-                        >
+                    >
                         <FaCaretUp size={buttonSize} />
                     </button>
                     <button
@@ -86,9 +104,9 @@ const DateInput = ({
                         onClick={goToPreviousDay}
                         style={{
                             backgroundColor: buttonBackgroundColor,
-                            
+                            width: buttonWidth,
                         }}
-                        >
+                    >
                         <FaCaretDown size={buttonSize} />
                     </button>
                 </div>

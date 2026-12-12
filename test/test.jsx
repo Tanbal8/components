@@ -96,6 +96,19 @@ const App = () => {
                 nextDaysLimitCallback={() => toast.error('You can\'t select days after today')}
             />
 
+            <DateInput
+                width='400px'
+            />
+
+            <DateInput
+                height='50px'
+            />
+
+            <DateInput
+                width='100px'
+                height='100px'
+            />
+
             </center>
         </>
     );
