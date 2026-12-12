@@ -451,53 +451,55 @@ var v = (e) => e[0].toUpperCase() + e.slice(1), y = (e, t = 7) => (e % t + t) % 
 	"دی",
 	"بهمن",
 	"اسفند"
-], S = ({ initialDate: e = _.today(), nextDaysLimit: s = !1, nextDaysLimitCallback: c = () => {}, format: l = (e) => e.toString(), onChange: u = () => {}, backgroundColor: d = "#Fff", buttonBackgroundColor: f = "#ddd", buttonSize: p = 15, ...m }) => {
-	let [h, g] = n(e), [v, y] = n(!0), b = () => {
-		if (s && h.isToday()) {
-			c();
+], S = ({ initialDate: e = _.today(), readOnly: s = !1, nextDaysLimit: c = !1, nextDaysLimitCallback: l = () => {}, format: u = (e) => e.toString(), onChange: d = () => {}, backgroundColor: f = "#Fff", buttonBackgroundColor: p = "#ddd", buttonSize: m = 15, ...h }) => {
+	let [g, v] = n(e), [y, b] = n(!0), x = () => {
+		if (s) return;
+		if (c && g.isToday()) {
+			l();
 			return;
 		}
-		let e = h.nextDay();
-		g(e);
-	}, x = () => {
-		let e = h.previousDay();
-		g(e);
+		let e = g.nextDay();
+		v(e);
+	}, S = () => {
+		if (s) return;
+		let e = g.previousDay();
+		v(e);
 	};
 	return t(() => {
-		if (v) {
-			y(!1);
+		if (y) {
+			b(!1);
 			return;
 		}
-		u(h);
-	}, [h]), /* @__PURE__ */ i("div", {
+		d(g);
+	}, [g]), /* @__PURE__ */ i("div", {
 		className: "date-input",
 		children: [/* @__PURE__ */ r("input", {
 			type: "text",
 			name: "date-input",
-			value: l(h),
+			value: u(g),
 			readOnly: !0,
 			onKeyDown: (e) => {
 				switch (e.preventDefault(), e.key) {
 					case "ArrowUp":
-						b();
+						x();
 						break;
-					case "ArrowDown": x();
+					case "ArrowDown": S();
 				}
 			},
-			style: { backgroundColor: d },
-			...m
-		}), /* @__PURE__ */ i("div", {
+			style: { backgroundColor: f },
+			...h
+		}), !s && /* @__PURE__ */ i("div", {
 			className: "date-input-buttons",
 			children: [/* @__PURE__ */ r("button", {
 				type: "button",
-				onClick: b,
-				style: { backgroundColor: f },
-				children: /* @__PURE__ */ r(o, { size: p })
+				onClick: x,
+				style: { backgroundColor: p },
+				children: /* @__PURE__ */ r(o, { size: m })
 			}), /* @__PURE__ */ r("button", {
 				type: "button",
-				onClick: x,
-				style: { backgroundColor: f },
-				children: /* @__PURE__ */ r(a, { size: p })
+				onClick: S,
+				style: { backgroundColor: p },
+				children: /* @__PURE__ */ r(a, { size: m })
 			})]
 		})]
 	});
