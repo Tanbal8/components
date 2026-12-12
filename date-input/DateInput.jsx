@@ -61,7 +61,7 @@ const DateInput = ({
             <input
                 type="text"
                 name='date-input'
-                value={format(currentDate)}
+                value={format(value)}
                 readOnly={true}
                 onKeyDown={onkeyDown}
                 style={{
@@ -78,7 +78,7 @@ const DateInput = ({
                     <button
                         type="button"
                         onClick={goToNextDay}
-                        disabled={nextDaysLimit && currentDate.isToday()}
+                        disabled={nextDaysLimit && value.isToday()}
                         style={{
                             backgroundColor: buttonBackgroundColor,
                             width: buttonWidth,

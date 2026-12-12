@@ -473,7 +473,7 @@ var v = (e) => e[0].toUpperCase() + e.slice(1), y = (e, t = 7) => (e % t + t) % 
 		children: [/* @__PURE__ */ r("input", {
 			type: "text",
 			name: "date-input",
-			value: c(currentDate),
+			value: c(e),
 			readOnly: !0,
 			onKeyDown: (e) => {
 				switch (e.preventDefault(), e.key) {
@@ -494,7 +494,7 @@ var v = (e) => e[0].toUpperCase() + e.slice(1), y = (e, t = 7) => (e % t + t) % 
 			children: [/* @__PURE__ */ r("button", {
 				type: "button",
 				onClick: b,
-				disabled: n && currentDate.isToday(),
+				disabled: n && e.isToday(),
 				style: {
 					backgroundColor: d,
 					width: p
